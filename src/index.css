@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Long+Cang&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500;700&family=Zhi+Mang+Xing&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Serif SC", "Georgia", serif;
+  --font-serif: "Noto Serif SC", "Georgia", serif;
+  --font-cursive: "Zhi Mang Xing", cursive;
+  --font-brush: "Ma Shan Zheng", cursive;
+  --font-cang: "Long Cang", cursive;
+}
+
+@layer utilities {
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+  }
+}
+
+/* Custom ink scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f0e6;
+}
+::-webkit-scrollbar-thumb {
+  background: #7a7a7a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1a1a1a;
+}
+
+/* Ink bleed animation simulation */
+@keyframes inkBleed {
+  0% {
+    filter: blur(10px) contrast(20);
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  50% {
+    filter: blur(4px) contrast(10);
+    opacity: 0.8;
+  }
+  100% {
+    filter: blur(0px) contrast(1);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-ink-bleed {
+  animation: inkBleed 2.5s ease-out forwards;
+}
+
+/* Xuan paper texture pattern */
+.xuan-paper {
+  background-color: #f4f0e6;
+  background-image: radial-gradient(rgba(26, 26, 26, 0.03) 1px, transparent 1px),
+                    radial-gradient(rgba(26, 26, 26, 0.02) 1px, transparent 1px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
